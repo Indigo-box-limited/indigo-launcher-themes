@@ -6,6 +6,8 @@ Indigo Launcher の公式テーマ。ランチャーの「設定 → テーマ �
 | --- | --- |
 | Indigo Light (`indigo-light`) | 明るい藍色の背景と白いパネル。標準テーマ |
 | Indigo Dark (`indigo-dark`) | 濃紺の背景と落ち着いた藍色のパネル。標準テーマ |
+| Solarized Light (`solarized-light`) | Solarized の配色 (Ethan Schoonover 氏) のライト版。クリーム色の背景に青のアクセント |
+| Solarized Dark (`solarized-dark`) | Solarized の配色 (Ethan Schoonover 氏) のダーク版。深い青緑の背景にシアンのアクセント |
 
 標準テーマ (`info.json` の `"default": true`) はランチャーにも同梱する。初回起動時に端末のダークモードに合わせてどちらかを反映し、無料版のインストール数 (3 つまで) には数えない。
 

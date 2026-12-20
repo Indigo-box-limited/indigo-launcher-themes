@@ -70,7 +70,8 @@
       "default": false,
       "zip": "themes/solarized-light/solarized-light.zip",
       "size": 543,
-      "sha256": "069c6f67c1cea91244b73eea2487b3a6467f0ba3a2319a67912b31ea6e627cea"
+      "sha256": "069c6f67c1cea91244b73eea2487b3a6467f0ba3a2319a67912b31ea6e627cea",
+      "preview": "themes/solarized-light/preview.png"
     }
   ]
 }
