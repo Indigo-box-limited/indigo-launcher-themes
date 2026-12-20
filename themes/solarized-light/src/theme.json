@@ -17,7 +17,7 @@
         "border": "#FF268BD2",
         "label": "#FF586E75",
         "selected": { "background": "#FF268BD2", "text": "#FFFDF6E3" },
-        "unselected": { "background": "#FFE4DCC4", "text": "#FF657B83" }
+        "unselected": { "background": "#FFF7F0DC", "text": "#FF657B83" }
       },
       "tabAreaTransparency": 0.0
     },

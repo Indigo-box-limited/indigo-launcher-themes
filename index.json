@@ -52,7 +52,8 @@
       "default": false,
       "zip": "themes/solarized-dark/solarized-dark.zip",
       "size": 529,
-      "sha256": "f038ca1d23ae69874db4fec5ce0a62e9374d66e931e5fba143e69c3655a8433b"
+      "sha256": "f038ca1d23ae69874db4fec5ce0a62e9374d66e931e5fba143e69c3655a8433b",
+      "preview": "themes/solarized-dark/preview.png"
     },
     {
       "id": "solarized-light",
@@ -65,11 +66,11 @@
         "ja": "Ethan Schoonover 氏の Solarized の配色にもとづく、クリーム色の背景に青のアクセント。"
       },
       "author": "Indigo Box",
-      "version": 1,
+      "version": 2,
       "default": false,
       "zip": "themes/solarized-light/solarized-light.zip",
-      "size": 541,
-      "sha256": "402c006219656540f7cf3391ec898556c365ee71fbd1472d95034e52d1798280"
+      "size": 543,
+      "sha256": "069c6f67c1cea91244b73eea2487b3a6467f0ba3a2319a67912b31ea6e627cea"
     }
   ]
 }
