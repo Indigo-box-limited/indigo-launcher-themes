@@ -36,6 +36,40 @@
       "size": 533,
       "sha256": "851ebe6103278d076792c43df137d05a5b8aa9d5810c36cd18bffbdfb2e6655c",
       "preview": "themes/indigo-light/preview.png"
+    },
+    {
+      "id": "solarized-dark",
+      "name": {
+        "en": "Solarized Dark",
+        "ja": "Solarized ダーク"
+      },
+      "description": {
+        "en": "Deep teal background with cyan accents, based on the Solarized palette by Ethan Schoonover.",
+        "ja": "Ethan Schoonover 氏の Solarized の配色にもとづく、深い青緑の背景にシアンのアクセント。"
+      },
+      "author": "Indigo Box",
+      "version": 1,
+      "default": false,
+      "zip": "themes/solarized-dark/solarized-dark.zip",
+      "size": 529,
+      "sha256": "f038ca1d23ae69874db4fec5ce0a62e9374d66e931e5fba143e69c3655a8433b"
+    },
+    {
+      "id": "solarized-light",
+      "name": {
+        "en": "Solarized Light",
+        "ja": "Solarized ライト"
+      },
+      "description": {
+        "en": "Cream background with blue accents, based on the Solarized palette by Ethan Schoonover.",
+        "ja": "Ethan Schoonover 氏の Solarized の配色にもとづく、クリーム色の背景に青のアクセント。"
+      },
+      "author": "Indigo Box",
+      "version": 1,
+      "default": false,
+      "zip": "themes/solarized-light/solarized-light.zip",
+      "size": 541,
+      "sha256": "402c006219656540f7cf3391ec898556c365ee71fbd1472d95034e52d1798280"
     }
   ]
 }

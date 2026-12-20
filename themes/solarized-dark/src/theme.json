@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "Solarized Dark",
+  "description": "Ethan Schoonover's Solarized palette, dark variant.",
+  "hasLook": true,
+  "look": {
+    "theme": "DARK",
+    "background": "COLOR",
+    "backgroundColor": "#FF002B36",
+    "labelBacking": { "type": "NONE", "color": "#B3000000", "strength": 3 },
+    "dockLook": { "color": "#FF073642", "image": null },
+    "dockAppearance": { "label": "#FF93A1A1", "handle": "#FF2AA198" },
+    "tabLook": {
+      "tabAppearance": {
+        "background": "#FF073642",
+        "frame": "#FF00212B",
+        "border": "#FF2AA198",
+        "label": "#FF93A1A1",
+        "selected": { "background": "#FF2AA198", "text": "#FF002B36" },
+        "unselected": { "background": "#FF0D4351", "text": "#FF93A1A1" }
+      },
+      "tabAreaTransparency": 0.0
+    },
+    "widgetDefaults": {
+      "background": "#E6073642",
+      "text": "#FF93A1A1",
+      "bar": "#FF2AA198",
+      "track": "#3393A1A1",
+      "textShadow": false
+    }
+  },
+  "customWidgets": [],
+  "assets": [],
+  "hasSystemWallpaper": false
+}

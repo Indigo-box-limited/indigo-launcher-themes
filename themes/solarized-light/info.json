@@ -1,0 +1,10 @@
+{
+  "name": { "en": "Solarized Light", "ja": "Solarized ライト" },
+  "description": {
+    "en": "Cream background with blue accents, based on the Solarized palette by Ethan Schoonover.",
+    "ja": "Ethan Schoonover 氏の Solarized の配色にもとづく、クリーム色の背景に青のアクセント。"
+  },
+  "author": "Indigo Box",
+  "version": 1,
+  "default": false
+}

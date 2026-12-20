@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "Solarized Light",
+  "description": "Ethan Schoonover's Solarized palette, light variant.",
+  "hasLook": true,
+  "look": {
+    "theme": "LIGHT",
+    "background": "COLOR",
+    "backgroundColor": "#FFEEE8D5",
+    "labelBacking": { "type": "BACKGROUND", "color": "#CC586E75", "strength": 2 },
+    "dockLook": { "color": "#FFFDF6E3", "image": null },
+    "dockAppearance": { "label": "#FF586E75", "handle": "#FF93A1A1" },
+    "tabLook": {
+      "tabAppearance": {
+        "background": "#FFFDF6E3",
+        "frame": "#FFE4DCC4",
+        "border": "#FF268BD2",
+        "label": "#FF586E75",
+        "selected": { "background": "#FF268BD2", "text": "#FFFDF6E3" },
+        "unselected": { "background": "#FFE4DCC4", "text": "#FF657B83" }
+      },
+      "tabAreaTransparency": 0.0
+    },
+    "widgetDefaults": {
+      "background": "#F2FDF6E3",
+      "text": "#FF586E75",
+      "bar": "#FF268BD2",
+      "track": "#33586E75",
+      "textShadow": false
+    }
+  },
+  "customWidgets": [],
+  "assets": [],
+  "hasSystemWallpaper": false
+}

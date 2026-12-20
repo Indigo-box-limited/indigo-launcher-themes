@@ -1,0 +1,10 @@
+{
+  "name": { "en": "Solarized Dark", "ja": "Solarized ダーク" },
+  "description": {
+    "en": "Deep teal background with cyan accents, based on the Solarized palette by Ethan Schoonover.",
+    "ja": "Ethan Schoonover 氏の Solarized の配色にもとづく、深い青緑の背景にシアンのアクセント。"
+  },
+  "author": "Indigo Box",
+  "version": 1,
+  "default": false
+}
