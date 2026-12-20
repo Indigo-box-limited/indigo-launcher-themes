@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "Indigo Light",
+  "description": "Soft indigo background with light panels.",
+  "hasLook": true,
+  "look": {
+    "theme": "LIGHT",
+    "background": "COLOR",
+    "backgroundColor": "#FF7986CB",
+    "labelBacking": { "type": "SHADOW", "color": "#99000000", "strength": 3 },
+    "dockLook": { "color": "#FFE8EAF6", "image": null },
+    "dockAppearance": { "label": "#FF283593", "handle": "#FF9FA8DA" },
+    "tabLook": {
+      "tabAppearance": {
+        "background": "#FFF5F6FB",
+        "frame": "#FFE8EAF6",
+        "border": "#FF3F51B5",
+        "label": "#FF1A237E",
+        "selected": { "background": "#FF3F51B5", "text": "#FFFFFFFF" },
+        "unselected": { "background": "#FFC5CAE9", "text": "#FF283593" }
+      },
+      "tabAreaTransparency": 0.0
+    },
+    "widgetDefaults": {
+      "background": "#E6FFFFFF",
+      "text": "#FF1A237E",
+      "bar": "#FF5C6BC0",
+      "track": "#331A237E",
+      "textShadow": false
+    }
+  },
+  "customWidgets": [],
+  "assets": [],
+  "hasSystemWallpaper": false
+}

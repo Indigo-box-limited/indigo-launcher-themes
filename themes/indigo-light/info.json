@@ -1,0 +1,10 @@
+{
+  "name": { "en": "Indigo Light", "ja": "インディゴ ライト" },
+  "description": {
+    "en": "The default light theme. Soft indigo background with light panels.",
+    "ja": "標準のライトテーマ。やわらかいインディゴの背景に明るいパネル。"
+  },
+  "author": "Indigo Box",
+  "version": 1,
+  "default": true
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "Indigo Dark",
+  "description": "Deep navy background with calm indigo panels.",
+  "hasLook": true,
+  "look": {
+    "theme": "DARK",
+    "background": "COLOR",
+    "backgroundColor": "#FF1A1F3A",
+    "labelBacking": { "type": "NONE" },
+    "dockLook": { "color": "#FF252B48", "image": null },
+    "dockAppearance": { "label": "#FFE8EAF6", "handle": "#FF5C6BC0" },
+    "tabLook": {
+      "tabAppearance": {
+        "background": "#FF252B48",
+        "frame": "#FF1F2440",
+        "border": "#FF5C6BC0",
+        "label": "#FFE8EAF6",
+        "selected": { "background": "#FF5C6BC0", "text": "#FFFFFFFF" },
+        "unselected": { "background": "#FF343B5E", "text": "#FFC5CAE9" }
+      },
+      "tabAreaTransparency": 0.0
+    },
+    "widgetDefaults": {
+      "background": "#CC252B48",
+      "text": "#FFE8EAF6",
+      "bar": "#FF7986CB",
+      "track": "#33FFFFFF"
+    }
+  },
+  "customWidgets": [],
+  "assets": [],
+  "hasSystemWallpaper": false
+}

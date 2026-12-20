@@ -1,0 +1,10 @@
+{
+  "name": { "en": "Indigo Dark", "ja": "インディゴ ダーク" },
+  "description": {
+    "en": "The default dark theme. Deep navy background with calm indigo panels.",
+    "ja": "標準のダークテーマ。深いネイビーの背景に落ち着いたインディゴのパネル。"
+  },
+  "author": "Indigo Box",
+  "version": 1,
+  "default": true
+}

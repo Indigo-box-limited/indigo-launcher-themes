@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "themes": [
+    {
+      "id": "indigo-dark",
+      "name": {
+        "en": "Indigo Dark",
+        "ja": "インディゴ ダーク"
+      },
+      "description": {
+        "en": "The default dark theme. Deep navy background with calm indigo panels.",
+        "ja": "標準のダークテーマ。深いネイビーの背景に落ち着いたインディゴのパネル。"
+      },
+      "author": "Indigo Box",
+      "version": 1,
+      "default": true,
+      "zip": "themes/indigo-dark/indigo-dark.zip",
+      "size": 501,
+      "sha256": "e3f52bfbd2788e2822c7ae0db98f9ff942202a0597870bbb44de1d7b9f13c46b",
+      "preview": "themes/indigo-dark/preview.png"
+    },
+    {
+      "id": "indigo-light",
+      "name": {
+        "en": "Indigo Light",
+        "ja": "インディゴ ライト"
+      },
+      "description": {
+        "en": "The default light theme. Soft indigo background with light panels.",
+        "ja": "標準のライトテーマ。やわらかいインディゴの背景に明るいパネル。"
+      },
+      "author": "Indigo Box",
+      "version": 1,
+      "default": true,
+      "zip": "themes/indigo-light/indigo-light.zip",
+      "size": 533,
+      "sha256": "851ebe6103278d076792c43df137d05a5b8aa9d5810c36cd18bffbdfb2e6655c",
+      "preview": "themes/indigo-light/preview.png"
+    }
+  ]
+}
