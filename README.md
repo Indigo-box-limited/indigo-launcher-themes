@@ -17,11 +17,12 @@ Indigo Launcher の公式テーマ。ランチャーの「設定 › 見た目 �
 ```
 index.json                    ランチャーが読む一覧 (tools/build.py が作る。手で書き換えない)
 themes/<id>/info.json         名前・説明・作者・版
-themes/<id>/src/theme.json    見た目 (色は "#AARRGGBB" で書ける)
+themes/<id>/src/theme.json    見た目 (色は "#AARRGGBB" で書ける。桁が違うとビルドが失敗する)
 themes/<id>/src/assets/       背景などの画像 (使うときだけ)
 themes/<id>/preview.png       一覧に出す見本 (あれば)
 themes/<id>/<id>.zip          ランチャーが入れる ZIP (tools/build.py が作る)
 tools/build.py                ZIP と index.json を作る
+tools/test_build.py           tools/build.py のテスト
 ```
 
 `index.json` の形式 (`format: 1`):
@@ -60,6 +61,8 @@ tools/build.py                ZIP と index.json を作る
    python3 tools/build.py --check   # 作り直し忘れが無いか (CI 向け)
    ```
 
+   色は `#AARRGGBB` (16 進 8 桁) で書く。`#RRGGBB` など、`#` で始まるほかの文字があると、場所を表示して失敗する。
+   `tools/build.py` を直したら、テスト `python3 -m unittest discover -s tools` を通す
 4. 見本はランチャーで反映したホーム画面のスクリーンショットを `themes/<id>/preview.png` に置く
 5. 標準テーマを変えたときは、ランチャーのリポジトリで `scripts/sync_official_themes.sh` を実行して同梱分も揃える
 

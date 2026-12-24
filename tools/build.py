@@ -3,7 +3,8 @@
 
 For every folder themes/<id>/ that has src/theme.json and info.json:
   - converts "#AARRGGBB" color strings in theme.json to the signed 32-bit
-    integers the launcher reads,
+    integers the launcher reads (and fails on any other text that starts with
+    "#", such as "#RRGGBB"),
   - packs theme.json (and src/assets/*, src/system_wallpaper.png if present)
     into themes/<id>/<id>.zip with fixed timestamps, so the same source
     always gives the same bytes,
@@ -24,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 THEMES = ROOT / "themes"
 INDEX = ROOT / "index.json"
-COLOR = re.compile(r"^#[0-9A-Fa-f]{8}$")
+COLOR = re.compile(r"#[0-9A-Fa-f]{8}")
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 
@@ -34,12 +35,16 @@ def to_signed(value: str) -> int:
     return n - (1 << 32) if n >= (1 << 31) else n
 
 
-def convert(node):
+def convert(node, theme_id: str, path: str = ""):
+    """node with its colors as integers. Text that starts with "#" but is not a color fails: the
+    launcher would silently ignore it. path is the place of node in theme.json, for the message."""
     if isinstance(node, dict):
-        return {k: convert(v) for k, v in node.items()}
+        return {k: convert(v, theme_id, f"{path}.{k}" if path else k) for k, v in node.items()}
     if isinstance(node, list):
-        return [convert(v) for v in node]
-    if isinstance(node, str) and COLOR.match(node):
+        return [convert(v, theme_id, f"{path}[{i}]") for i, v in enumerate(node)]
+    if isinstance(node, str) and node.startswith("#"):
+        if not COLOR.fullmatch(node):
+            raise SystemExit(f"{theme_id}: {path}: bad color {node!r} (write it as #AARRGGBB)")
         return to_signed(node)
     return node
 
@@ -52,7 +57,7 @@ def add(zf: zipfile.ZipFile, name: str, data: bytes) -> None:
 
 
 def build_zip(src: Path) -> bytes:
-    theme = convert(json.loads((src / "theme.json").read_text(encoding="utf-8")))
+    theme = convert(json.loads((src / "theme.json").read_text(encoding="utf-8")), src.parent.name)
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as zf:
         add(zf, "theme.json", json.dumps(theme, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
