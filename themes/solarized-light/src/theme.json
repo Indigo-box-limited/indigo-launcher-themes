@@ -9,7 +9,7 @@
     "backgroundColor": "#FFEEE8D5",
     "labelBacking": { "type": "BACKGROUND", "color": "#CC586E75", "strength": 2 },
     "dockLook": { "color": "#FFFDF6E3", "image": null },
-    "dockAppearance": { "label": "#FF586E75", "handle": "#FF93A1A1" },
+    "dockAppearance": { "label": "#FF586E75", "handle": "#FF93A1A1", "labelBacking": { "type": "NONE" } },
     "tabLook": {
       "tabAppearance": {
         "background": "#FFFDF6E3",
