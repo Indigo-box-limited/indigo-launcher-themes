@@ -30,11 +30,11 @@
         "ja": "標準のライトテーマ。やわらかいインディゴの背景に明るいパネル。"
       },
       "author": "Indigo Box",
-      "version": 1,
+      "version": 2,
       "default": true,
       "zip": "themes/indigo-light/indigo-light.zip",
-      "size": 533,
-      "sha256": "851ebe6103278d076792c43df137d05a5b8aa9d5810c36cd18bffbdfb2e6655c",
+      "size": 544,
+      "sha256": "43d4c44411dc9e19101a98def2a38e256ebf6c9915e7462532fedfd72365d5cc",
       "preview": "themes/indigo-light/preview.png"
     },
     {
@@ -66,11 +66,11 @@
         "ja": "Ethan Schoonover 氏の Solarized の配色にもとづく、クリーム色の背景に青のアクセント。"
       },
       "author": "Indigo Box",
-      "version": 2,
+      "version": 3,
       "default": false,
       "zip": "themes/solarized-light/solarized-light.zip",
-      "size": 543,
-      "sha256": "069c6f67c1cea91244b73eea2487b3a6467f0ba3a2319a67912b31ea6e627cea",
+      "size": 551,
+      "sha256": "065b1475567f3cd8be705b74b7f090cd614432021aace6ade3483edb9810acd5",
       "preview": "themes/solarized-light/preview.png"
     }
   ]
