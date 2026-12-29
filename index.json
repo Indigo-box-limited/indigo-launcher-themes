@@ -12,11 +12,11 @@
         "ja": "標準のダークテーマ。深いネイビーの背景に落ち着いたインディゴのパネル。"
       },
       "author": "Indigo Box",
-      "version": 1,
+      "version": 2,
       "default": true,
       "zip": "themes/indigo-dark/indigo-dark.zip",
       "size": 501,
-      "sha256": "e3f52bfbd2788e2822c7ae0db98f9ff942202a0597870bbb44de1d7b9f13c46b",
+      "sha256": "83e13bca0ad05243d3f4fcecad836c4e38af840df9deafe5c49f931d1c17abe3",
       "preview": "themes/indigo-dark/preview.png"
     },
     {
@@ -30,11 +30,11 @@
         "ja": "標準のライトテーマ。やわらかいインディゴの背景に明るいパネル。"
       },
       "author": "Indigo Box",
-      "version": 2,
+      "version": 3,
       "default": true,
       "zip": "themes/indigo-light/indigo-light.zip",
-      "size": 544,
-      "sha256": "43d4c44411dc9e19101a98def2a38e256ebf6c9915e7462532fedfd72365d5cc",
+      "size": 521,
+      "sha256": "28c669fac0fbbfcc2c2308f44a42700e3720bcb9b1951de7c9c1dce1381ebfc1",
       "preview": "themes/indigo-light/preview.png"
     },
     {

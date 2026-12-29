@@ -7,7 +7,7 @@
     "theme": "LIGHT",
     "background": "COLOR",
     "backgroundColor": "#FF7986CB",
-    "labelBacking": { "type": "SHADOW", "color": "#99000000", "strength": 3 },
+    "labelBacking": { "type": "AUTO" },
     "dockLook": { "color": "#FFE8EAF6", "image": null },
     "dockAppearance": { "label": "#FF283593", "handle": "#FF9FA8DA", "labelBacking": { "type": "NONE" } },
     "tabLook": {
