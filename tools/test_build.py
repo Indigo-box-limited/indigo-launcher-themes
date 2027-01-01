@@ -104,7 +104,7 @@ class MainTest(unittest.TestCase):
             with self.subTest(name=name):
                 (source / name).write_bytes(b"X" + data[1:])
                 self.assertEqual(1, self.run_main("--check"))
-                self.assertEqual("stale: themes/my-theme/my-theme.zip\nstale: index.json\n", self.output.getvalue())
+                self.assertEqual(f"stale: {zip_path.relative_to(build.ROOT)}\nstale: index.json\n", self.output.getvalue())
                 self.assertEqual(built, (zip_path.read_bytes(), build.INDEX.read_bytes()))
             (source / name).write_bytes(data)
 
@@ -114,7 +114,7 @@ class MainTest(unittest.TestCase):
         zip_path = source.parent / "my-theme.zip"
         zip_path.unlink()
         self.assertEqual(1, self.run_main("--check"))
-        self.assertEqual("stale: themes/my-theme/my-theme.zip\n", self.output.getvalue())
+        self.assertEqual(f"stale: {zip_path.relative_to(build.ROOT)}\n", self.output.getvalue())
         self.assertFalse(zip_path.exists())
 
     def test_a_bad_theme_id_is_not_built(self):
