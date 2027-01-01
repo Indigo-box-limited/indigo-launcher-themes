@@ -5,6 +5,7 @@ import json
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
@@ -41,29 +42,88 @@ class ConvertTest(unittest.TestCase):
 
 class MainTest(unittest.TestCase):
     def run_main(self, *args):
-        with mock.patch.object(sys, "argv", ["build.py", *args]), contextlib.redirect_stdout(io.StringIO()):
+        self.output = io.StringIO()
+        with mock.patch.object(sys, "argv", ["build.py", *args]), contextlib.redirect_stdout(self.output):
             return build.main()
+
+    def temporary_theme(self, theme_id="my-theme"):
+        """Makes build.py work in a temporary folder with one correct theme. Returns its src folder."""
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        source = root / "themes" / theme_id / "src"
+        source.mkdir(parents=True)
+        (source.parent / "info.json").write_text(json.dumps({"name": {"en": "Mine"}, "version": 1}), encoding="utf-8")
+        (source / "theme.json").write_text('{"look": {"backgroundColor": "#FF002B36"}}', encoding="utf-8")
+        paths = mock.patch.multiple(build, ROOT=root, THEMES=root / "themes", INDEX=root / "index.json")
+        paths.start()
+        self.addCleanup(paths.stop)
+        return source
+
+    def add_images(self, source):
+        """Writes images (build.py does not look inside them). Returns their bytes by name in the ZIP."""
+        images = {"system_wallpaper.png": b"wallpaper", "assets/b.png": b"image b", "assets/a.png": b"image a"}
+        (source / "assets").mkdir()
+        for name, data in images.items():
+            (source / name).write_bytes(data)
+        return images
 
     def test_the_themes_of_the_repository_are_built(self):
         self.assertEqual(0, self.run_main("--check"))
 
     def test_a_theme_with_a_bad_color_is_not_built(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            source = root / "themes" / "my-theme" / "src"
-            source.mkdir(parents=True)
-            (source.parent / "info.json").write_text(json.dumps({"name": {"en": "Mine"}, "version": 1}), encoding="utf-8")
-            theme = source / "theme.json"
-            with mock.patch.multiple(build, ROOT=root, THEMES=root / "themes", INDEX=root / "index.json"):
-                theme.write_text('{"look": {"backgroundColor": "#002B36"}}', encoding="utf-8")
-                for args in ([], ["--check"]):
-                    with self.assertRaisesRegex(SystemExit, "my-theme: look.backgroundColor"):
-                        self.run_main(*args)
-                self.assertFalse((root / "index.json").exists())
-                self.assertFalse((source.parent / "my-theme.zip").exists())
-                theme.write_text('{"look": {"backgroundColor": "#FF002B36"}}', encoding="utf-8")
-                self.assertEqual(0, self.run_main())
-                self.assertEqual(0, self.run_main("--check"))
+        source = self.temporary_theme()
+        theme = source / "theme.json"
+        correct = theme.read_text(encoding="utf-8")
+        theme.write_text('{"look": {"backgroundColor": "#002B36"}}', encoding="utf-8")
+        for args in ([], ["--check"]):
+            with self.assertRaisesRegex(SystemExit, "my-theme: look.backgroundColor"):
+                self.run_main(*args)
+        self.assertFalse(build.INDEX.exists())
+        self.assertFalse((source.parent / "my-theme.zip").exists())
+        theme.write_text(correct, encoding="utf-8")
+        self.assertEqual(0, self.run_main())
+        self.assertEqual(0, self.run_main("--check"))
+
+    def test_images_are_packed(self):
+        source = self.temporary_theme()
+        images = self.add_images(source)
+        self.assertEqual(0, self.run_main())
+        with zipfile.ZipFile(source.parent / "my-theme.zip") as packed:
+            self.assertEqual(["theme.json", "system_wallpaper.png", "assets/a.png", "assets/b.png"], packed.namelist())
+            for name, data in images.items():
+                self.assertEqual(data, packed.read(name), name)
+
+    def test_check_finds_a_changed_image_and_writes_nothing(self):
+        source = self.temporary_theme()
+        images = self.add_images(source)
+        self.assertEqual(0, self.run_main())
+        zip_path = source.parent / "my-theme.zip"
+        built = (zip_path.read_bytes(), build.INDEX.read_bytes())
+        for name, data in images.items():
+            with self.subTest(name=name):
+                (source / name).write_bytes(b"X" + data[1:])
+                self.assertEqual(1, self.run_main("--check"))
+                self.assertEqual("stale: themes/my-theme/my-theme.zip\nstale: index.json\n", self.output.getvalue())
+                self.assertEqual(built, (zip_path.read_bytes(), build.INDEX.read_bytes()))
+            (source / name).write_bytes(data)
+
+    def test_check_finds_a_missing_zip(self):
+        source = self.temporary_theme()
+        self.assertEqual(0, self.run_main())
+        zip_path = source.parent / "my-theme.zip"
+        zip_path.unlink()
+        self.assertEqual(1, self.run_main("--check"))
+        self.assertEqual("stale: themes/my-theme/my-theme.zip\n", self.output.getvalue())
+        self.assertFalse(zip_path.exists())
+
+    def test_a_bad_theme_id_is_not_built(self):
+        source = self.temporary_theme("Bad_ID")
+        with self.assertRaises(SystemExit) as failure:
+            self.run_main()
+        self.assertEqual("bad theme id: Bad_ID", str(failure.exception))
+        self.assertFalse(build.INDEX.exists())
+        self.assertFalse((source.parent / "Bad_ID.zip").exists())
 
 
 if __name__ == "__main__":
